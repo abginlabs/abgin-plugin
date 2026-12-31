@@ -1,0 +1,42 @@
+# Looks once a day whether npm has a newer @abgin/mcp, and names that version in the plugin. It asks npm, and needs no key.
+name: Take the newest Abgin
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: new-version
+
+jobs:
+  update:
+    if: github.repository == 'abginlabs/abgin-plugin'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Name the newest version
+        shell: bash
+        run: |
+          now="$(jq --raw-output .version .claude-plugin/plugin.json)"
+          new="$(npm view @abgin/mcp dist-tags.latest)"
+          if [[ ! "$new" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::npm gave no version: $new"
+            exit 1
+          fi
+          if [[ "$now" == "$new" ]]; then
+            echo "The plugin has $now already."
+            exit 0
+          fi
+          sed --in-place "s/\"version\": \"$now\"/\"version\": \"$new\"/" .claude-plugin/plugin.json
+          sed --in-place "s/@abgin\/mcp@$now/@abgin\/mcp@$new/" .mcp.json README.md
+          # A started server is the proof that npm has all of it.
+          test "$(npx -y "@abgin/mcp@$new" --version)" = "$new"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --all --message "Abgin $new"
+          git push

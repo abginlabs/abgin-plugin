@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "abgin": {
+      "command": "npx",
+      "args": ["-y", "@abgin/mcp@0.9.0"]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "abgin",
+  "description": "The Abgin plugin, for people who build pages with Abgin.",
+  "owner": {
+    "name": "Abgin",
+    "url": "https://abgin.dev"
+  },
+  "plugins": [
+    {
+      "name": "abgin",
+      "source": "./",
+      "description": "Builds pages with Abgin: Claude finds the right component, reads its real code, chooses a look and checks the page for mistakes."
+    }
+  ]
+}

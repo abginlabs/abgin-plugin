@@ -1,0 +1,18 @@
+{
+  "name": "abgin",
+  "displayName": "Abgin",
+  "version": "0.9.0",
+  "description": "Builds pages with Abgin: Claude finds the right component, reads its real code, chooses a look and checks the page for mistakes.",
+  "author": {
+    "name": "Abgin",
+    "url": "https://abgin.dev"
+  },
+  "homepage": "https://abgin.dev/mcp/",
+  "repository": "https://github.com/abginlabs/abgin-plugin",
+  "license": "MIT",
+  "keywords": ["ui", "components", "css", "design-system", "glass", "themes"],
+  "icon": "./icon.png",
+  "documentationUrl": "https://abgin.dev/docs/use-with-ai/",
+  "supportUrl": "https://github.com/abginlabs/abgin/issues",
+  "privacyPolicyUrl": "https://github.com/abginlabs/abgin-plugin/blob/main/PRIVACY.md"
+}
