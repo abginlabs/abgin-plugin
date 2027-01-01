@@ -17,7 +17,7 @@ It needs [Node.js](https://nodejs.org) 22.12 or newer on your computer. Download
 doesn't have to wait for it:
 
 ```
-npx -y @abgin/mcp@0.9.0 --version
+npx -y @abgin/mcp@0.10.0 --version
 ```
 
 If the server doesn't start, a download may have been cut off. Delete the folder `_npx` in npm's cache (`npm config get cache` says

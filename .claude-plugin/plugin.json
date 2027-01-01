@@ -1,7 +1,7 @@
 {
   "name": "abgin",
   "displayName": "Abgin",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Builds pages with Abgin: Claude finds the right component, reads its real code, chooses a look and checks the page for mistakes.",
   "author": {
     "name": "Abgin",
